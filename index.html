@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SportHub | Tournament Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#">SPORT<span>HUB</span></a><nav><a href="#dashboard">Dashboard</a><a href="#players">Players</a><a href="#teams">Teams</a><a href="#fixtures">Fixtures</a><a href="#certificates">Certificates</a></nav><button id="refreshBtn" class="outline">Refresh</button></header>
+<main class="container">
+<section class="hero"><div><p class="eyebrow">TOURNAMENT CONTROL CENTER</p><h1>Manage the game.<br><span>Celebrate every win.</span></h1><p class="muted">A unified platform for athletics and soccer tournaments.</p></div><div class="hero-mark">🏆</div></section>
+<section id="dashboard">
+  <div class="section-head"><div><p class="eyebrow">OVERVIEW</p><h2>Dashboard</h2></div><span id="connection" class="pill">Connecting…</span></div>
+  <div class="stats"><article class="stat"><small>Total players</small><strong id="playerCount">—</strong></article><article class="stat"><small>Teams</small><strong id="teamCount">—</strong></article><article class="stat"><small>Fixtures</small><strong id="fixtureCount">—</strong></article><article class="stat"><small>Certificates</small><strong id="certificateCount">—</strong></article></div>
+</section>
+<section id="players" class="panel">
+  <div class="section-head"><div><p class="eyebrow">PARTICIPANTS</p><h2>Player registration</h2></div></div>
+  <form id="playerForm" class="form-grid">
+    <label>Full name<input name="name" required maxlength="80"></label><label>Age<input name="age" type="number" min="5" max="100" required></label>
+    <label>Gender<select name="gender"><option>Prefer not to say</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+    <label>Sport / Event<input name="event" placeholder="100m / Long jump / Soccer" required></label>
+    <label>Team<input name="team" placeholder="Team name"></label><label>Contact<input name="contact" maxlength="30" placeholder="Phone or email"></label>
+    <button class="primary" type="submit">Register player</button>
+  </form>
+  <div class="table-wrap"><table><thead><tr><th>Player ID</th><th>Name</th><th>Event</th><th>Team</th><th>Action</th></tr></thead><tbody id="playersTable"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+</section>
+<section id="teams" class="panel">
+  <div class="section-head"><div><p class="eyebrow">SQUAD MANAGEMENT</p><h2>Teams</h2></div></div>
+  <form id="teamForm" class="inline-form"><input name="name" placeholder="Team name" required><input name="coach" placeholder="Coach / captain"><input name="sport" placeholder="Sport" value="Soccer"><button class="primary">Add team</button></form>
+  <div id="teamsList" class="simple-list">Loading teams…</div>
+</section>
+<section id="fixtures" class="panel">
+  <div class="section-head"><div><p class="eyebrow">MATCH CENTER</p><h2>Fixtures & results</h2></div></div>
+  <form id="fixtureForm" class="form-grid">
+    <label>Home team<input name="home" required></label><label>Away team<input name="away" required></label>
+    <label>Date & time<input name="datetime" type="datetime-local" required></label><label>Venue<input name="venue" required></label>
+    <button class="primary">Create fixture</button>
+  </form>
+  <div class="table-wrap"><table><thead><tr><th>Fixture</th><th>Schedule</th><th>Venue</th><th>Score</th><th>Update score</th></tr></thead><tbody id="fixturesTable"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+</section>
+<section id="certificates" class="panel">
+  <div class="section-head"><div><p class="eyebrow">RECOGNITION</p><h2>Certificate generator</h2></div></div>
+  <form id="certificateForm" class="form-grid">
+    <label>Recipient name<input name="name" required></label><label>Achievement / Event<input name="achievement" required></label>
+    <label>Tournament<input name="tournament" value="Athletic & Soccer Tournament"></label><label>Position<input name="position" placeholder="Winner / Runner-up / Participant" required></label>
+    <button class="primary">Generate certificate</button>
+  </form>
+  <div id="certificatePreview" class="certificate hidden"><p class="eyebrow">CERTIFICATE OF ACHIEVEMENT</p><h2>Certificate</h2><p>This is proudly presented to</p><h1 id="certName"></h1><p id="certText"></p><p class="cert-id" id="certId"></p><div id="qr"></div><button id="printCert" class="primary">Print / Save as PDF</button></div>
+</section>
+<section id="verify" class="panel">
+  <div class="section-head"><div><p class="eyebrow">AUTHENTICITY</p><h2>Verify certificate</h2></div></div>
+  <form id="verifyForm" class="inline-form"><input name="id" placeholder="Enter certificate ID" required><button class="primary">Verify</button></form><p id="verifyResult" class="muted"></p>
+</section>
+<footer>SPORT<span>HUB</span> · Academic project prototype</footer>
+</main>
+<script src="js/config.js"></script><script src="js/app.js"></script>
+</body></html>
